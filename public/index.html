@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabo kartu remi</title>
+<meta name="description" content="Main Cabo dengan kartu remi bareng teman, 2 sampai 6 orang, langsung dari HP masing-masing.">
+<meta property="og:title" content="Cabo kartu remi"><meta property="og:description" content="Yuk main Cabo bareng, 2 sampai 6 orang.">
+<meta name="theme-color" content="#7b1c2c"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="home" hidden><div id="fan" aria-hidden="true"></div><h1>Cabo</h1>
+<p>Kumpulkan total kartu serendah mungkin, ingat letaknya, lalu serukan Cabo sebelum yang lain.</p>
+<label class="lbl">Namamu<input class="in" id="name" maxlength="14" autocomplete="nickname" placeholder="Misalnya Rani"></label>
+<button class="btn big" id="bCreate">Buat ruang</button>
+<form class="row" id="fJoin"><input class="in" id="inCode" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Kode ruang" placeholder="Kode ruang"><button class="btn q">Gabung</button></form>
+<div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn q" id="bSolo">Latihan lawan komputer</button><button class="btn q" id="bResume" hidden>Lanjutkan latihan</button><button class="btn q" data-rules>Aturan</button></div></div>
+<div id="lobby" hidden></div>
+<div id="app" hidden>
+<header><h1>Cabo</h1><span id="rd"></span><button data-rules>Aturan</button><button id="bLeave">Keluar</button></header>
+<main style="display:contents"><div id="opp"></div><div id="mid"></div>
+<div id="ctl"><div id="msg" aria-live="polite"></div><div id="bar"><i></i></div></div>
+<div id="me"></div><div id="btns"></div><div id="log"></div></main><svg id="link" aria-hidden="true"></svg></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="rules"><h2>Aturan main</h2>
+<h3>Nilai kartu</h3><ul><li>Joker −2, As −1</li><li>2 sampai 10 sesuai angka, J 11, Q 12, K 13</li></ul>
+<h3>Giliranmu</h3><ul><li>Di awal ronde, intip 2 dari 4 kartumu.</li><li>Ambil dari dek: tukar dengan kartumu, atau buang.</li><li>Ambil dari buangan: wajib ditukar dengan kartumu.</li><li>Atau serukan Cabo. Pemain lain mendapat satu giliran terakhir.</li></ul>
+<h3>Kekuatan, saat dibuang langsung dari dek</h3><ul><li>7 dan 8: intip satu kartumu</li><li>9 dan 10: intip satu kartu lawan</li><li>J dan Q: tukar satu kartumu dengan kartu lawan tanpa melihat</li><li>K: lihat satu kartu lawan, lalu boleh menukarnya dengan kartumu</li><li>Kartu yang baru berpindah diberi tanda panah merah sampai giliranmu berikutnya selesai.</li></ul>
+<h3>Tempel</h3><ul><li>Setiap ada kartu dibuang, siapa pun boleh menempelkan kartu yang angkanya sama. Hanya satu orang yang bisa menempel dalam satu giliran, yaitu yang tercepat.</li><li>Orang itu bisa menempel 2 kartu atau lebih sekaligus kalau angkanya sama: ketuk saja satu per satu selama waktunya berjalan. Salah tempel langsung menutup kesempatan.</li><li>Cukup punya satu kartu yang cocok, tidak perlu kembar.</li><li>Kartu lawan juga boleh ditempel. Kalau benar, kamu memberi satu kartumu ke lawan itu.</li><li>Salah tempel: kartu terlihat semua orang, kembali ke tempatnya, dan kamu mengambil 1 kartu penalti.</li></ul>
+<h3>Cabo</h3><ul><li>Kartu penyeru Cabo terkunci: tidak bisa ditempel, ditukar, atau diintip. Penyeru juga tidak bisa menempel lagi.</li><li>Kalau totalnya terendah (seri tetap sah), ia mendapat 0 poin, atau minus sesuai totalnya. Kalau tidak, totalnya ditambah 10.</li><li>Pemain lain mendapat poin sebesar total kartunya. Skor akhir terendah menang.</li></ul>
+<h3>Main online</h3><ul><li>Kalau waktu giliranmu habis, game mengambil kartu dari dek dan langsung membuangnya.</li><li>Kalau koneksimu putus, buka lagi link yang sama. Kursimu tetap milikmu.</li><li>Pemain yang menekan Keluar di tengah permainan digantikan bot.</li></ul>
+<p><button class="btn" id="bClose">Tutup</button></p></dialog>
+<dialog id="ov"><h2 id="ovT"></h2><p id="ovP"></p><div class="row" id="ovB"></div></dialog>
+<script type="module" src="app.js"></script></body></html>
